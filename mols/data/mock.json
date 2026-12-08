@@ -1,0 +1,91 @@
+{
+  "student": {
+    "name": "Aigerim Sarsenova"
+  },
+  "assignments": [
+    {
+      "id": "asg-1",
+      "course": "UX 204 · Interface Design",
+      "title": "Wireframe critique notes",
+      "type": "Peer Review",
+      "dueInDays": 0,
+      "dueTime": "14:00",
+      "submitStatus": "todo"
+    },
+    {
+      "id": "asg-2",
+      "course": "CS 301 · Algorithms",
+      "title": "Lab 4: Graph traversal (BFS/DFS)",
+      "type": "Lab",
+      "dueInDays": 0,
+      "dueTime": "18:00",
+      "submitStatus": "todo"
+    },
+    {
+      "id": "asg-3",
+      "course": "SE 310 · Software Engineering",
+      "title": "Sprint 2 user stories",
+      "type": "Assignment",
+      "dueInDays": 0,
+      "dueTime": "23:59",
+      "submitStatus": "todo"
+    },
+    {
+      "id": "asg-4",
+      "course": "HIST 105 · Modern History",
+      "title": "Primary source reflection",
+      "type": "Essay",
+      "dueInDays": -1,
+      "dueTime": "23:59",
+      "submitStatus": "todo"
+    },
+    {
+      "id": "asg-5",
+      "course": "UX 204 · Interface Design",
+      "title": "Mobile flow usability check",
+      "type": "Project",
+      "dueInDays": 2,
+      "dueTime": "17:00",
+      "submitStatus": "todo"
+    },
+    {
+      "id": "asg-6",
+      "course": "CS 301 · Algorithms",
+      "title": "Quiz 3: Shortest paths",
+      "type": "Quiz",
+      "dueInDays": 4,
+      "dueTime": "23:59",
+      "submitStatus": "todo"
+    },
+    {
+      "id": "asg-7",
+      "course": "SE 310 · Software Engineering",
+      "title": "Git branching workflow quiz",
+      "type": "Quiz",
+      "dueInDays": -1,
+      "dueTime": "12:00",
+      "submitStatus": "submitted"
+    }
+  ],
+  "recentFeedback": [
+    {
+      "id": "fb-1",
+      "course": "UX 204 · Interface Design",
+      "title": "Persona & JTBD draft",
+      "score": "19 / 20",
+      "comment": "Clear job stories. Add one mobile edge case before final review."
+    },
+    {
+      "id": "fb-2",
+      "course": "CS 301 · Algorithms",
+      "title": "Lab 3: Hash tables",
+      "score": "95%",
+      "comment": "Good collision handling and clean complexity notes."
+    }
+  ],
+  "continueCourse": {
+    "course": "UX 204 · Interface Design",
+    "module": "Module 5: Responsive Patterns & Tokens",
+    "progressPercent": 68
+  }
+}

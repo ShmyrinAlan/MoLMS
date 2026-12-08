@@ -1,0 +1,594 @@
+/* ==========================================================================
+   MoLMS Student Dashboard Styles
+   Mobile-first (320px/360px base -> 768px tablet -> 1440px desktop).
+   Visual values awaiting final Figma specs are marked TODO(figma).
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line);
+  font-weight: var(--text-body-weight);
+  color: var(--color-ink);
+  background-color: var(--color-surface);
+  min-height: 100vh;
+}
+
+/* Visible keyboard focus ring across all interactive elements */
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-indigo);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Skip to content link for keyboard & screen-reader users */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space-3);
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target-min);
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-indigo);
+  color: #FFFFFF;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-control);
+}
+
+.skip-link:focus {
+  top: var(--space-3);
+}
+
+/* App shell: mobile reserves space at bottom for fixed bottom nav */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding-bottom: calc(var(--bottom-nav-height) + var(--space-3));
+}
+
+/* ==========================================================================
+   Navigation (Mobile: bottom bar, Desktop 1440px: left sidebar)
+   ========================================================================== */
+.app-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background-color: var(--color-nav-bg);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.nav-brand {
+  display: none;
+}
+
+.nav-list {
+  display: flex;
+  justify-content: space-around;
+  align-items: stretch;
+  list-style: none;
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  gap: var(--space-1);
+}
+
+.nav-item {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.nav-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+  padding: var(--space-1) var(--space-1);
+  color: var(--color-slate);
+  text-decoration: none;
+  font-size: 0.75rem; /* 12px compact mobile label — TODO(figma) */
+  line-height: 1rem;
+  font-weight: 500;
+  border-radius: var(--radius-control);
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+.nav-link:hover {
+  color: var(--color-ink);
+  background-color: var(--color-subtle-bg);
+}
+
+.nav-link[aria-current="page"] {
+  color: var(--color-indigo);
+  font-weight: 600;
+}
+
+.nav-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Top Header & Controls (Language & Theme)
+   ========================================================================== */
+.main-area {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  max-width: 1120px; /* TODO(figma) */
+  margin: 0 auto;
+  padding: var(--space-3);
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.header-title-group {
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+.brand-eyebrow {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line);
+  font-weight: var(--text-caption-weight);
+  color: var(--color-indigo);
+  letter-spacing: 0.02em;
+}
+
+.page-title {
+  margin: 0;
+  font-size: var(--text-h1-size);
+  line-height: var(--text-h1-line);
+  font-weight: var(--text-h1-weight);
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.page-subtitle {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line);
+  color: var(--color-slate);
+}
+
+.header-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Language switcher segmented control */
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--color-card-bg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-control);
+  padding: 2px;
+}
+
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  padding: 0 var(--space-2);
+  border: none;
+  background: transparent;
+  color: var(--color-slate);
+  font-family: inherit;
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line);
+  font-weight: 600;
+  border-radius: 6px; /* TODO(figma) */
+  cursor: pointer;
+}
+
+.lang-btn[aria-pressed="true"] {
+  background-color: var(--color-indigo);
+  color: #FFFFFF;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-card-bg);
+  color: var(--color-ink);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-control);
+  font-family: inherit;
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background-color: var(--color-subtle-bg);
+}
+
+/* ==========================================================================
+   Dashboard Sections & Grids
+   ========================================================================== */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.dashboard-section {
+  min-width: 0;
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.section-title {
+  margin: 0;
+  font-size: var(--text-h2-size);
+  line-height: var(--text-h2-line);
+  font-weight: var(--text-h2-weight);
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.card-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+/* ==========================================================================
+   Cards (1px border, 12px radius, no heavy shadows)
+   ========================================================================== */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-3);
+  background-color: var(--color-card-bg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.card-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.course-name {
+  margin: 0;
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line);
+  font-weight: var(--text-caption-weight);
+  color: var(--color-slate);
+  overflow-wrap: anywhere;
+}
+
+.card-title {
+  margin: 0;
+  font-size: var(--text-h3-size);
+  line-height: var(--text-h3-line);
+  font-weight: var(--text-h3-weight);
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin: 0;
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line);
+  font-weight: var(--text-caption-weight);
+  color: var(--color-slate);
+}
+
+.meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.card-actions {
+  margin-top: var(--space-1);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Primary & Secondary Action Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  font-family: inherit;
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: center;
+}
+
+.btn-primary {
+  background-color: var(--color-indigo);
+  color: #FFFFFF;
+  border: var(--border-width) solid var(--color-indigo);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-indigo-hover);
+  border-color: var(--color-indigo-hover);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-indigo);
+  border: var(--border-width) solid var(--color-border);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-subtle-bg);
+}
+
+/* ==========================================================================
+   Status Badges (Never color alone: always icon + text)
+   ========================================================================== */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 4px var(--space-2);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line);
+  font-weight: var(--text-caption-weight);
+  white-space: nowrap;
+}
+
+.status-badge--due {
+  background-color: var(--color-badge-due-bg);
+  color: var(--color-badge-due-text);
+}
+
+.status-badge--overdue {
+  background-color: var(--color-badge-overdue-bg);
+  color: var(--color-badge-overdue-text);
+}
+
+.status-badge--done {
+  background-color: var(--color-badge-done-bg);
+  color: var(--color-badge-done-text);
+}
+
+.badge-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Feedback & Continue Course Cards
+   ========================================================================== */
+.feedback-comment {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line);
+  overflow-wrap: anywhere;
+}
+
+.feedback-score {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--space-2);
+  background-color: var(--color-subtle-bg);
+  color: var(--color-indigo);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line);
+  font-weight: 600;
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background-color: var(--color-subtle-bg);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--color-indigo);
+  border-radius: var(--radius-pill);
+}
+
+/* Compact empty state for "Today" */
+.empty-state {
+  margin: 0;
+  padding: var(--space-3);
+  background-color: var(--color-card-bg);
+  border: var(--border-width) dashed var(--color-border);
+  border-radius: var(--radius-card);
+  color: var(--color-slate);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line);
+}
+
+/* Inline fetch error banner */
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background-color: var(--color-badge-overdue-bg);
+  color: var(--color-badge-overdue-text);
+  border: var(--border-width) solid var(--color-red);
+  border-radius: var(--radius-card);
+  margin-bottom: var(--space-3);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Tablet Breakpoint (768px)
+   ========================================================================== */
+@media (min-width: 768px) {
+  .main-area {
+    padding: var(--space-4);
+  }
+
+  .card-list--two-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nav-link {
+    flex-direction: row;
+    gap: var(--space-2);
+    font-size: var(--text-caption-size);
+    line-height: var(--text-caption-line);
+  }
+}
+
+/* ==========================================================================
+   Desktop Breakpoint (1440px): Left Sidebar with Text Labels
+   ========================================================================== */
+@media (min-width: 1440px) {
+  .app-shell {
+    flex-direction: row;
+    padding-bottom: 0;
+  }
+
+  .app-nav {
+    position: sticky;
+    top: 0;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    width: var(--sidebar-width);
+    height: 100vh;
+    flex-shrink: 0;
+    border-top: none;
+    border-right: var(--border-width) solid var(--color-border);
+    padding: var(--space-4) var(--space-3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0 var(--space-2);
+    font-size: var(--text-h2-size);
+    line-height: var(--text-h2-line);
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+
+  .nav-list {
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 0;
+    gap: var(--space-2);
+  }
+
+  .nav-item {
+    flex: 0 0 auto;
+  }
+
+  .nav-link {
+    justify-content: flex-start;
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-body-size);
+    line-height: var(--text-body-line);
+    text-align: left;
+  }
+
+  .main-area {
+    padding: var(--space-5) var(--space-6);
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+    gap: var(--space-5);
+  }
+
+  .dashboard-primary {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .dashboard-secondary {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+}

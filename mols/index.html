@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoLMS — Student Dashboard</title>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skipToContent">Skip to content</a>
+
+  <div class="app-shell">
+    <!-- Responsive Navigation: bottom bar on mobile, left sidebar on desktop (1440px) -->
+    <nav class="app-nav" aria-label="Primary navigation" data-i18n-aria="navLabel">
+      <div class="nav-brand">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <span>MoLMS</span>
+      </div>
+
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a class="nav-link" href="./index.html" aria-current="page">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            </svg>
+            <span data-i18n="navDashboard">Dashboard</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#continue-section">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span data-i18n="navCourses">Courses</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#feedback-section">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 20V10"></path>
+              <path d="M18 20V4"></path>
+              <path d="M6 20v-4"></path>
+            </svg>
+            <span data-i18n="navGrades">Grades</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#week-section">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span data-i18n="navWeek">This week</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <main id="main-content" class="main-area" tabindex="-1">
+      <header class="page-header">
+        <div class="header-title-group">
+          <p class="brand-eyebrow" id="today-date"></p>
+          <h1 class="page-title" data-i18n="dashboardTitle">Dashboard</h1>
+          <p class="page-subtitle" id="student-greeting"></p>
+        </div>
+
+        <div class="header-controls">
+          <!-- Language switcher mirrors Figma `lang` variable (EN / RU / KK) -->
+          <div class="lang-switcher" role="group" aria-label="Language" data-i18n-aria="langGroupLabel">
+            <button type="button" class="lang-btn" data-lang="EN" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-lang="RU" aria-pressed="false">RU</button>
+            <button type="button" class="lang-btn" data-lang="KK" aria-pressed="false">KK</button>
+          </div>
+
+          <!-- Theme toggle mirrors Figma `theme` variable (light / dark) -->
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">
+            <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+            </svg>
+            <span id="theme-toggle-label" data-i18n="themeDark">Dark theme</span>
+          </button>
+        </div>
+      </header>
+
+      <div id="error-container" role="alert" hidden></div>
+
+      <div class="dashboard-grid">
+        <div class="dashboard-primary">
+          <!-- Section 1: N things due today (dynamic count in aria-live="polite") -->
+          <section class="dashboard-section" aria-labelledby="today-heading">
+            <div class="section-header">
+              <h2 id="today-heading" class="section-title" aria-live="polite"></h2>
+            </div>
+            <div id="today-list" class="card-list"></div>
+          </section>
+
+          <!-- Section 2: This week (also includes overdue items that still need action) -->
+          <section id="week-section" class="dashboard-section" aria-labelledby="week-heading">
+            <div class="section-header">
+              <h2 id="week-heading" class="section-title" data-i18n="sectionWeek">This week</h2>
+            </div>
+            <div id="week-list" class="card-list card-list--two-col"></div>
+          </section>
+
+          <!-- Section 3: Done (assignments marked as submitted) -->
+          <section id="done-section" class="dashboard-section" aria-labelledby="done-heading">
+            <div class="section-header">
+              <h2 id="done-heading" class="section-title" data-i18n="sectionDone">Done</h2>
+            </div>
+            <div id="done-list" class="card-list card-list--two-col"></div>
+          </section>
+        </div>
+
+        <aside class="dashboard-secondary">
+          <!-- Section 4: Continue course -->
+          <section id="continue-section" class="dashboard-section" aria-labelledby="continue-heading">
+            <div class="section-header">
+              <h2 id="continue-heading" class="section-title" data-i18n="sectionContinue">Continue course</h2>
+            </div>
+            <div id="continue-card"></div>
+          </section>
+
+          <!-- Section 5: Recent feedback -->
+          <section id="feedback-section" class="dashboard-section" aria-labelledby="feedback-heading">
+            <div class="section-header">
+              <h2 id="feedback-heading" class="section-title" data-i18n="sectionFeedback">Recent feedback</h2>
+            </div>
+            <div id="feedback-list" class="card-list"></div>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
