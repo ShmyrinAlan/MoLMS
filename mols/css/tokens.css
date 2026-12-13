@@ -140,99 +140,121 @@
 :root {
   color-scheme: light;
 
-  /* Core palette */
-  --color-ink: #0F1B33;
-  --color-indigo: #3B5BDB;
-  --color-indigo-hover: #2F4BC4; /* TODO(figma): exact hover tint */
-  --color-amber: #F5A524;
-  --color-green: #16794F;
-  --color-red: #C92A2A;
-  --color-slate: #556070;
-  --color-surface: #F4F6FB;
+  /* Core palette: neutral surfaces, near-black primary, soft steel-blue accent.
+     Names kept from v1 so styles.css stays readable; values mirror Figma Variables (Light). */
+  --color-ink: #1B1B24;            /* text/primary */
+  --color-indigo: #1B1B24;         /* brand/primary (black) */
+  --color-indigo-hover: #33333F;   /* brand/hover */
+  --color-on-primary: #FFFFFF;     /* text/on-brand */
+  --color-amber: #E8A317;          /* status/warning */
+  --color-green: #3B7EA6;          /* status/success */
+  --color-red: #C0392B;            /* status/error */
+  --color-slate: #6E6E80;          /* text/secondary */
+  --color-surface: #F0F1F6;        /* bg/surface */
 
-  /* Derived light-mode surfaces and borders — TODO(figma) */
-  --color-card-bg: #FFFFFF; /* TODO(figma) */
-  --color-nav-bg: #FFFFFF; /* TODO(figma) */
-  --color-border: #DCE2EE; /* TODO(figma) */
-  --color-subtle-bg: #EBF0FA; /* TODO(figma) */
+  --color-card-bg: #FFFFFF;        /* bg/card */
+  --color-nav-bg: #EFEFF5;         /* bg/nav */
+  --color-border: #DADAE6;         /* border/default */
+  --color-subtle-bg: #EFEFF5;      /* bg/subtle */
+  --color-accent-subtle: #E3EAF8;  /* brand/subtle */
+  --color-hero-bg: #DFE7F6;        /* Continue card */
 
-  /* Accessible badge surfaces and text — TODO(figma) */
-  --color-badge-due-bg: #FFF4E0; /* TODO(figma) */
-  --color-badge-due-text: #7A4B00; /* TODO(figma): dark amber ink for >= 4.5:1 contrast */
-  --color-badge-overdue-bg: #FDECEC; /* TODO(figma) */
-  --color-badge-overdue-text: #A51D1D; /* TODO(figma) */
-  --color-badge-done-bg: #E6F4ED; /* TODO(figma) */
-  --color-badge-done-text: #115E3D; /* TODO(figma) */
+  --color-badge-due-bg: #FFF0D1;
+  --color-badge-due-text: #7A4B00;
+  --color-badge-overdue-bg: #FFE4E1;
+  --color-badge-overdue-text: #A12A1F;
+  --color-badge-done-bg: #DDE6F7;
+  --color-badge-done-text: #2C4680;
+
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-border: rgba(255, 255, 255, 1);
+  --glass-blur: 40px;
+  --shadow-card: 0 8px 24px rgba(51, 64, 102, 0.07);
+  --page-bg:
+    radial-gradient(60vmax 60vmax at 85% -10%, rgba(199, 216, 247, 0.85), transparent 60%),
+    radial-gradient(50vmax 50vmax at -10% 70%, rgba(220, 210, 247, 0.7), transparent 60%),
+    radial-gradient(50vmax 50vmax at 75% 105%, rgba(204, 229, 236, 0.75), transparent 60%);
 
   /* Typography */
   --font-sans: "Inter", system-ui, Roboto, Arial, sans-serif;
 
-  --text-h1-size: 2rem;        /* 32px */
-  --text-h1-line: 2.5rem;      /* 40px */
+  --text-h1-size: 1.75rem;     /* 28px mobile; 40px on desktop (see styles.css) */
+  --text-h1-line: 2.25rem;
   --text-h1-weight: 700;
 
   --text-h2-size: 1.5rem;      /* 24px */
-  --text-h2-line: 2rem;        /* 32px */
+  --text-h2-line: 2rem;
   --text-h2-weight: 600;
 
   --text-h3-size: 1.125rem;    /* 18px */
-  --text-h3-line: 1.625rem;    /* 26px */
+  --text-h3-line: 1.625rem;
   --text-h3-weight: 600;
 
   --text-body-size: 1rem;      /* 16px */
-  --text-body-line: 1.5rem;    /* 24px */
+  --text-body-line: 1.5rem;
   --text-body-weight: 400;
 
   --text-caption-size: 0.8125rem; /* 13px */
-  --text-caption-line: 1.125rem;  /* 18px */
+  --text-caption-line: 1.125rem;
   --text-caption-weight: 500;
 
   /* 8px spacing grid */
-  --space-1: 4px;   /* half-step for tight icon gaps */
+  --space-1: 4px;
   --space-2: 8px;
   --space-3: 16px;
   --space-4: 24px;
   --space-5: 32px;
   --space-6: 48px;
 
-  /* Shape & borders */
-  --radius-card: 12px;
+  /* Shape (Figma: radius/card 28, radius/control 16) */
+  --radius-card: 28px;
   --radius-pill: 999px;
-  --radius-control: 8px; /* TODO(figma) */
+  --radius-control: 16px;
   --border-width: 1px;
 
   /* Focus ring (WCAG 2.2 visible indicator) */
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
 
-  /* Layout dimensions — TODO(figma) */
-  --sidebar-width: 240px; /* TODO(figma) */
-  --bottom-nav-height: 68px; /* TODO(figma) */
+  /* Layout dimensions */
+  --sidebar-width: 240px;
+  --bottom-nav-height: 68px;
   --touch-target-min: 44px;
 }
 
-/* Dark theme placeholders — TODO(figma): replace with finalized Figma dark mode variables */
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --color-ink: #EEF2FA; /* TODO(figma) */
-  --color-indigo: #6C86FF; /* TODO(figma) */
-  --color-indigo-hover: #8399FF; /* TODO(figma) */
-  --color-amber: #F5B841; /* TODO(figma) */
-  --color-green: #38B87C; /* TODO(figma) */
-  --color-red: #F06565; /* TODO(figma) */
-  --color-slate: #A9B4C7; /* TODO(figma) */
-  --color-surface: #0D1321; /* TODO(figma) */
+  --color-ink: #F2F2F7;
+  --color-indigo: #AFC3EE;
+  --color-indigo-hover: #C4D3F3;
+  --color-on-primary: #15151B;
+  --color-amber: #F5B841;
+  --color-green: #8FB8DB;
+  --color-red: #F06565;
+  --color-slate: #B1B1C2;
+  --color-surface: #15151B;
 
-  --color-card-bg: #151E30; /* TODO(figma) */
-  --color-nav-bg: #11192B; /* TODO(figma) */
-  --color-border: #27334D; /* TODO(figma) */
-  --color-subtle-bg: #1E2942; /* TODO(figma) */
+  --color-card-bg: #21212A;
+  --color-nav-bg: #1B1B22;
+  --color-border: #32323E;
+  --color-subtle-bg: #2A2A34;
+  --color-accent-subtle: #26304A;
+  --color-hero-bg: #C4D3EE;
 
-  --color-badge-due-bg: #362812; /* TODO(figma) */
-  --color-badge-due-text: #FAD07A; /* TODO(figma) */
-  --color-badge-overdue-bg: #3A181D; /* TODO(figma) */
-  --color-badge-overdue-text: #FCA5A5; /* TODO(figma) */
-  --color-badge-done-bg: #133526; /* TODO(figma) */
-  --color-badge-done-text: #86EFAC; /* TODO(figma) */
+  --color-badge-due-bg: #3A2D14;
+  --color-badge-due-text: #FAD07A;
+  --color-badge-overdue-bg: #3A1A1E;
+  --color-badge-overdue-text: #FCA5A5;
+  --color-badge-done-bg: #26304A;
+  --color-badge-done-text: #C4D3F3;
+
+  --glass-bg: rgba(33, 33, 42, 0.5);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.25);
+  --page-bg:
+    radial-gradient(60vmax 60vmax at 85% -10%, rgba(51, 69, 115, 0.75), transparent 60%),
+    radial-gradient(50vmax 50vmax at -10% 70%, rgba(69, 61, 115, 0.6), transparent 60%),
+    radial-gradient(50vmax 50vmax at 75% 105%, rgba(46, 82, 107, 0.55), transparent 60%);
 }

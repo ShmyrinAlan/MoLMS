@@ -23,6 +23,8 @@ body {
   font-weight: var(--text-body-weight);
   color: var(--color-ink);
   background-color: var(--color-surface);
+  background-image: var(--page-bg);
+  background-attachment: fixed;
   min-height: 100vh;
 }
 
@@ -43,7 +45,7 @@ body {
   min-height: var(--touch-target-min);
   padding: var(--space-2) var(--space-3);
   background-color: var(--color-indigo);
-  color: #FFFFFF;
+  color: var(--color-on-primary);
   font-weight: 600;
   text-decoration: none;
   border-radius: var(--radius-control);
@@ -70,8 +72,10 @@ body {
   left: 0;
   right: 0;
   z-index: 100;
-  background-color: var(--color-nav-bg);
-  border-top: var(--border-width) solid var(--color-border);
+  background-color: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  border-top: var(--border-width) solid var(--glass-border);
 }
 
 .nav-brand {
@@ -118,7 +122,8 @@ body {
 }
 
 .nav-link[aria-current="page"] {
-  color: var(--color-indigo);
+  color: var(--color-ink);
+  background-color: var(--color-accent-subtle);
   font-weight: 600;
 }
 
@@ -190,8 +195,10 @@ body {
 .lang-switcher {
   display: inline-flex;
   align-items: center;
-  background-color: var(--color-card-bg);
-  border: var(--border-width) solid var(--color-border);
+  background-color: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  border: var(--border-width) solid var(--glass-border);
   border-radius: var(--radius-control);
   padding: 2px;
 }
@@ -210,13 +217,13 @@ body {
   font-size: var(--text-caption-size);
   line-height: var(--text-caption-line);
   font-weight: 600;
-  border-radius: 6px; /* TODO(figma) */
+  border-radius: 12px;
   cursor: pointer;
 }
 
 .lang-btn[aria-pressed="true"] {
   background-color: var(--color-indigo);
-  color: #FFFFFF;
+  color: var(--color-on-primary);
 }
 
 .theme-toggle {
@@ -227,9 +234,11 @@ body {
   min-width: var(--touch-target-min);
   min-height: var(--touch-target-min);
   padding: var(--space-2) var(--space-3);
-  background-color: var(--color-card-bg);
+  background-color: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
   color: var(--color-ink);
-  border: var(--border-width) solid var(--color-border);
+  border: var(--border-width) solid var(--glass-border);
   border-radius: var(--radius-control);
   font-family: inherit;
   font-size: var(--text-caption-size);
@@ -280,17 +289,20 @@ body {
 }
 
 /* ==========================================================================
-   Cards (1px border, 12px radius, no heavy shadows)
+   Cards: glass surface (translucent + backdrop blur), 28px radius, soft shadow
    ========================================================================== */
 .card {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
   min-width: 0;
-  padding: var(--space-3);
-  background-color: var(--color-card-bg);
-  border: var(--border-width) solid var(--color-border);
+  padding: var(--space-4);
+  background-color: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  border: var(--border-width) solid var(--glass-border);
   border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
 }
 
 .card-top {
@@ -365,7 +377,7 @@ body {
 
 .btn-primary {
   background-color: var(--color-indigo);
-  color: #FFFFFF;
+  color: var(--color-on-primary);
   border: var(--border-width) solid var(--color-indigo);
 }
 
@@ -376,7 +388,7 @@ body {
 
 .btn-secondary {
   background-color: transparent;
-  color: var(--color-indigo);
+  color: var(--color-ink);
   border: var(--border-width) solid var(--color-border);
 }
 
@@ -435,8 +447,8 @@ body {
   display: inline-flex;
   align-items: center;
   padding: 2px var(--space-2);
-  background-color: var(--color-subtle-bg);
-  color: var(--color-indigo);
+  background-color: var(--color-accent-subtle);
+  color: var(--color-ink);
   border-radius: var(--radius-pill);
   font-size: var(--text-caption-size);
   line-height: var(--text-caption-line);
@@ -457,11 +469,44 @@ body {
   border-radius: var(--radius-pill);
 }
 
+/* Continue course hero: solid soft-blue card with dark text and a dark button */
+.card--hero {
+  background-color: var(--color-hero-bg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-color: transparent;
+  color: #1B1B24;
+}
+
+.card--hero .course-name,
+.card--hero .card-title,
+.card--hero .card-meta {
+  color: #1B1B24;
+}
+
+.card--hero .progress-track {
+  background-color: rgba(27, 27, 36, 0.15);
+}
+
+.card--hero .progress-fill {
+  background-color: #1B1B24;
+}
+
+.card--hero .btn-dark {
+  background-color: #1B1B24;
+  color: #FFFFFF;
+  border-color: #1B1B24;
+}
+
+.card--hero .btn-dark:hover {
+  background-color: #33333F;
+}
+
 /* Compact empty state for "Today" */
 .empty-state {
   margin: 0;
   padding: var(--space-3);
-  background-color: var(--color-card-bg);
+  background-color: var(--glass-bg);
   border: var(--border-width) dashed var(--color-border);
   border-radius: var(--radius-card);
   color: var(--color-slate);
@@ -533,7 +578,7 @@ body {
     height: 100vh;
     flex-shrink: 0;
     border-top: none;
-    border-right: var(--border-width) solid var(--color-border);
+    border-right: var(--border-width) solid var(--glass-border);
     padding: var(--space-4) var(--space-3);
     display: flex;
     flex-direction: column;
@@ -572,6 +617,11 @@ body {
 
   .main-area {
     padding: var(--space-5) var(--space-6);
+  }
+
+  .page-title {
+    font-size: 2.5rem; /* 40px */
+    line-height: 3rem;
   }
 
   .dashboard-grid {

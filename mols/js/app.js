@@ -22,6 +22,8 @@ const I18N = {
     navWeek: "This week",
     dashboardTitle: "Dashboard",
     greetingPrefix: "Welcome back,",
+    greetingTitle: "Good morning, {name}!",
+    greetingSub: "Let's make this day productive.",
     langGroupLabel: "Language",
     themeDark: "Dark theme",
     themeLight: "Light theme",
@@ -54,6 +56,8 @@ const I18N = {
     navWeek: "Эта неделя",
     dashboardTitle: "Главная",
     greetingPrefix: "С возвращением,",
+    greetingTitle: "Доброе утро, {name}!",
+    greetingSub: "Сделаем этот день продуктивным.",
     langGroupLabel: "Язык",
     themeDark: "Тёмная тема",
     themeLight: "Светлая тема",
@@ -86,6 +90,8 @@ const I18N = {
     navWeek: "Осы апта",
     dashboardTitle: "Басты бет",
     greetingPrefix: "Қош келдіңіз,",
+    greetingTitle: "Қайырлы таң, {name}!",
+    greetingSub: "Бұл күнді өнімді өткізейік.",
     langGroupLabel: "Тіл",
     themeDark: "Қараңғы тақырып",
     themeLight: "Жарық тақырып",
@@ -423,7 +429,7 @@ function renderContinueCourse() {
   container.innerHTML = "";
 
   const card = document.createElement("article");
-  card.className = "card";
+  card.className = "card card--hero";
 
   const courseName = document.createElement("p");
   courseName.className = "course-name";
@@ -453,7 +459,7 @@ function renderContinueCourse() {
   actions.className = "card-actions";
 
   const btn = document.createElement("a");
-  btn.className = "btn btn-secondary";
+  btn.className = "btn btn-dark";
   btn.href = "#continue-section";
   btn.textContent = dict.continueBtn;
   actions.appendChild(btn);
@@ -514,8 +520,9 @@ function renderDashboard() {
   const dict = I18N[state.lang];
 
   document.getElementById("today-date").textContent = formatHeaderDate();
-  document.getElementById("student-greeting").textContent =
-    `${dict.greetingPrefix} ${state.data.student.name}`;
+  document.querySelector(".page-title").textContent =
+    dict.greetingTitle.replace("{name}", state.data.student.name.split(" ")[0]);
+  document.getElementById("student-greeting").textContent = dict.greetingSub;
 
   renderAssignments();
   renderContinueCourse();
