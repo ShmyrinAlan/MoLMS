@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoLMS — Sign in</title>
+  <link rel="stylesheet" href="./css/tokens.css?v=4">
+  <link rel="stylesheet" href="./css/styles.css?v=4">
+  <link rel="stylesheet" href="./css/components.css?v=4">
+  <script src="./js/shared.js?v=4" defer></script>
+  <script src="./js/login.js?v=4" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skipToContent">Skip to content</a>
+
+  <!-- Figma: Screens · Mobile → "Login" (10:2) and "Login · error" (10:32) -->
+  <div class="auth-page">
+    <main id="main-content" class="auth" tabindex="-1">
+      <div class="auth-logo">
+        <span class="brand-tile" id="logo-icon"></span>
+        <span>MoLMS</span>
+      </div>
+
+      <div class="auth-heading">
+        <h1 class="screen-title" data-i18n="loginTitle">Sign in to MoLMS</h1>
+        <p class="screen-subtitle" data-i18n="loginSub">Use your university account to see what is due today.</p>
+      </div>
+
+      <!-- Error banner: shown only in the error state -->
+      <div class="alert-banner" id="login-error" role="alert" hidden>
+        <span id="login-error-icon"></span>
+        <p data-i18n="loginErrorBanner">Sign-in failed. Check your e-mail and password, then try again.</p>
+      </div>
+
+      <form class="auth-form" id="login-form" novalidate>
+        <div class="field" id="email-field">
+          <label class="field-label" for="email" data-i18n="emailLabel">University e-mail</label>
+          <input class="field-input" id="email" name="email" type="email" autocomplete="username" inputmode="email"
+                 placeholder="name@narxoz.kz" data-i18n-placeholder="emailPlaceholder" aria-describedby="email-helper">
+          <p class="field-helper" id="email-helper"><span data-i18n="emailHelper">Use the e-mail from your student card</span></p>
+        </div>
+
+        <div class="field" id="password-field">
+          <label class="field-label" for="password" data-i18n="passwordLabel">Password</label>
+          <input class="field-input" id="password" name="password" type="password" autocomplete="current-password"
+                 placeholder="Enter your password" data-i18n-placeholder="passwordPlaceholder" aria-describedby="password-helper">
+          <p class="field-helper" id="password-helper"><span data-i18n="passwordHelper">At least 8 characters</span></p>
+        </div>
+
+        <div class="auth-actions">
+          <button type="submit" class="button button--primary button--block" data-i18n="signInSso">Sign in with university SSO</button>
+          <button type="button" class="button button--ghost button--block" id="help-btn" aria-expanded="false" aria-controls="help-text" data-i18n="needHelp">Need help?</button>
+          <p class="auth-note" id="help-text" hidden data-i18n="helpText">Forgot your password? Contact your university IT help desk.</p>
+        </div>
+      </form>
+
+      <p class="auth-note" data-i18n="loginNote">Prototype uses mock data. SSO is a placeholder.</p>
+    </main>
+  </div>
+</body>
+</html>

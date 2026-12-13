@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoLMS — Assignment</title>
+  <link rel="stylesheet" href="./css/tokens.css?v=4">
+  <link rel="stylesheet" href="./css/styles.css?v=4">
+  <link rel="stylesheet" href="./css/components.css?v=4">
+  <script src="./js/shared.js?v=4" defer></script>
+  <script src="./js/assignment.js?v=4" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skipToContent">Skip to content</a>
+
+  <!-- Figma: "Assignment · Submit" (12:200, mobile) and "Assignment · Desktop" (13:189) -->
+  <div class="app-shell">
+    <nav data-nav="courses"></nav>
+
+    <main id="main-content" class="main-area screen" tabindex="-1">
+      <div class="top-bar top-bar--mobile">
+        <a class="back-link" id="back-link" href="./course.html"><span id="back-icon"></span><span id="back-label"></span></a>
+      </div>
+
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol id="breadcrumb"></ol>
+      </nav>
+
+      <div id="assignment-root" class="screen"></div>
+    </main>
+  </div>
+
+  <!-- Figma: "Modal overlay / Type=Confirm" (12:304) -->
+  <dialog class="modal" id="confirm-modal" aria-labelledby="confirm-title" aria-describedby="confirm-body">
+    <div class="modal__inner">
+      <div class="modal__header">
+        <h2 class="panel-title" id="confirm-title" data-i18n="confirmTitle">Submit this assignment?</h2>
+        <button type="button" class="icon-button" id="confirm-close" data-i18n-aria="close" aria-label="Close"></button>
+      </div>
+      <p class="muted" id="confirm-body" data-i18n="confirmBody">You will not be able to change the file after you submit.</p>
+      <div class="modal__actions">
+        <button type="button" class="button button--secondary" id="confirm-cancel" data-i18n="cancel">Cancel</button>
+        <button type="button" class="button button--primary" id="confirm-submit" data-i18n="submit">Submit</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

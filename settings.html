@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoLMS — Settings</title>
+  <link rel="stylesheet" href="./css/tokens.css?v=4">
+  <link rel="stylesheet" href="./css/styles.css?v=4">
+  <link rel="stylesheet" href="./css/components.css?v=4">
+  <script src="./js/shared.js?v=4" defer></script>
+  <script src="./js/settings.js?v=4" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skipToContent">Skip to content</a>
+
+  <!-- Figma: "Settings" (12:527). Radios + segmented control set the `lang` and `theme` variable modes. -->
+  <div class="app-shell">
+    <nav data-nav="settings"></nav>
+
+    <main id="main-content" class="main-area screen narrow" tabindex="-1">
+      <header class="screen-header">
+        <h1 class="screen-title" data-i18n="settingsTitle">Settings</h1>
+      </header>
+
+      <section class="panel profile" aria-label="Profile">
+        <span class="avatar" id="avatar" aria-hidden="true"></span>
+        <div>
+          <p class="profile__name" id="profile-name"></p>
+          <p class="muted text-small" id="profile-role"></p>
+        </div>
+      </section>
+
+      <fieldset class="panel">
+        <legend class="panel-title" data-i18n="languageTitle">Language</legend>
+        <label class="radio"><input type="radio" name="lang" value="EN"> <span lang="en">English</span></label>
+        <label class="radio"><input type="radio" name="lang" value="RU"> <span lang="ru">Русский</span></label>
+        <label class="radio"><input type="radio" name="lang" value="KK"> <span lang="kk">Қазақша</span></label>
+      </fieldset>
+
+      <section class="panel panel--gap-12" aria-labelledby="theme-title">
+        <h2 class="panel-title" id="theme-title" data-i18n="themeTitle">Theme</h2>
+        <div class="segmented" role="radiogroup" aria-labelledby="theme-title" id="theme-control">
+          <button type="button" class="segment" role="radio" data-theme-value="light" id="seg-light"><span id="sun-icon"></span><span data-i18n="themeLightShort">Light</span></button>
+          <button type="button" class="segment" role="radio" data-theme-value="dark" id="seg-dark"><span id="moon-icon"></span><span data-i18n="themeDarkShort">Dark</span></button>
+        </div>
+      </section>
+
+      <a class="button button--secondary button--block" href="./login.html" data-i18n="signOut">Sign out</a>
+    </main>
+  </div>
+</body>
+</html>

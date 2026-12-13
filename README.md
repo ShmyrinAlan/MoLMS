@@ -1,4 +1,4 @@
-# MoLMS — Student Dashboard (Prototype)
+# MoLMS — Student LMS (Prototype)
 
 A mobile-first, accessible Student Dashboard built with plain HTML, CSS, and vanilla JavaScript (no frameworks, no build step, no external CDNs).
 
@@ -32,9 +32,44 @@ All asset paths (`./css/tokens.css`, `./js/app.js`, `./data/mock.json`, `../font
 | `css/tokens.css` | Self-hosted `@font-face` rules for Inter and CSS Custom Properties mirroring Figma Variables (`:root` light and `[data-theme="dark"]` palettes, glassmorphism tokens, typography, 8px spacing, `28px` card / `16px` control radii). |
 | `css/styles.css` | Mobile-first layout (`320px/360px` base → `768px` tablet → `1440px` desktop), glass cards, `.card--hero` Continue course card, `44×44px` touch targets, `2px` `:focus-visible` ring, and status badges. |
 | `js/app.js` | Fetches `./data/mock.json`, computes relative due dates, translates Dashboard labels and personal greeting (`EN`/`RU`/`KK`), manages `theme`/`lang`/`submitStatus` state, and renders cards. |
-| `data/mock.json` | 7 mock assignments across 4 courses (using `dueInDays` offsets), 2 recent feedback items, and 1 "Continue course" card. |
+| `data/mock.json` | 7 mock assignments across 4 courses (using `dueInDays` offsets, plus points/format/instructions), 2 recent feedback items, 1 "Continue course" card, course details, grades and alerts. |
+| `login.html` · `course.html` · `assignment.html` · `confirmation.html` · `grades.html` · `notifications.html` · `settings.html` | All other Figma screens (see **Screens** below). Each page has its own script in `js/`. |
+| `js/shared.js` | Shared by every page: navigation (bottom bar / sidebar), EN/RU/KK dictionary for the new screens, theme + language saved for all pages, submissions saved in `localStorage`, icons, badges and date helpers. |
+| `css/components.css` | Components for the new screens: glass panel, Button (Primary/Secondary/Ghost), Input with error state, tabs, chips, file chip, dropzone, modal, grade table, radio and segmented control. |
 | `fonts/` | Self-hosted Inter `.woff2` files (`400`, `500`, `600`, `700`) covering Latin, Cyrillic, and Kazakh (`Ә Ғ Қ Ң Ө Ұ Ү Һ І`) glyphs. |
 | `docs/` | Project brief and documentation pack (`MoLMS_Documentation_Pack_v1.2.docx`). |
+
+---
+
+## Screens (Figma → code)
+
+| Figma frame | Page | What works |
+| :--- | :--- | :--- |
+| Login, Login · error | `login.html` | Any valid e-mail + 8+ character password opens the Dashboard; otherwise the error banner, red field and helper appear. "Need help?" shows a hint. |
+| Dashboard, Dashboard Dark, Dashboard · Desktop | `index.html` | Alan's dashboard, aligned with the Figma desktop frame (two-column card grids, 360px right column, Figma cards and feedback cards). The whole card opens the assignment; "Continue" opens the course; submissions from the Assignment page show up in **Done**. |
+| Course · Assignments (+ hidden Overview tab) | `course.html?code=UX%20204` | Tabs Overview / Content / Assignments / Grades / People (arrow keys work). Content and People are placeholders. |
+| Assignment · Submit, Assignment · Desktop | `assignment.html?id=asg-3` | Attach a PDF/DOCX (button or drag & drop, max 10 MB), remove it, or switch to a text answer. Submit without a file → inline error. Submit → confirm modal → Confirmation. Already submitted → "Submitted" panel. Desktop: breadcrumb + two columns. |
+| Confirmation | `confirmation.html?id=asg-3` | Receipt with file name and time; back to Dashboard or view the submission. |
+| Grades, Grades · Desktop | `grades.html` | Cards on mobile; stats + table on desktop. A new submission moves the item to "Waiting for grade". |
+| Notifications | `notifications.html` | Filters All / Deadlines / Grades / News; unread dots; opening an alert marks it read. |
+| Settings | `settings.html` | Language radios and Light/Dark control change the whole app and are remembered; Sign out → Login. |
+
+Breakpoints: mobile first (360px), two-column assignment and grade table from 1024px, left sidebar from 1440px (same as the Dashboard).
+
+Icons: the Figma UI Kit uses the Lucide line icon set; the same icons are inlined as SVG with `currentColor`, so they follow light and dark themes.
+
+### Figma Variables in the new screens
+
+| Variable | Where | Code |
+| :--- | :--- | :--- |
+| `lang` (EN/RU/KK) | Settings radios, Dashboard switcher | `MoLMS.applyLang()` + `localStorage.molms_lang` — every page opens in the saved language |
+| `theme` (light/dark) | Settings segmented control, Dashboard toggle | `MoLMS.applyTheme()` + `localStorage.molms_theme` |
+| `submitStatus` | Assignment, Confirmation, Grades, Dashboard | `localStorage.molms_submissions` |
+| `answerMode`, `file`, `error`, `modalOpen` | Assignment | `state` object in `js/assignment.js` |
+| `courseTab` | Course | `selectTab()` in `js/course.js` (also in the URL `&tab=`) |
+| `alertFilter` | Alerts | `state.filter` in `js/notifications.js` |
+
+To reset the demo, clear the site's local storage (DevTools → Application → Local Storage).
 
 ---
 
@@ -45,7 +80,7 @@ All asset paths (`./css/tokens.css`, `./js/app.js`, `./data/mock.json`, `../font
 | `css/tokens.css` (`:root` and `[data-theme="dark"]`) | **Figma Color, Radius & Typography Variables** | Final Light and Dark modes (near-black `#1B1B24` / light-blue `#AFC3EE` accent, glass surfaces, `28px` card radius, `16px` control radius). Two minor layout sizing values in `css/styles.css` remain marked `TODO(figma)`. |
 | `state.theme` + `data-theme` on `<html>` | **`theme`** (`light` / `dark`) | Defaults to OS `prefers-color-scheme`; `localStorage` stores only explicit user toggles. |
 | `state.lang` + `I18N` dictionary in `js/app.js` | **`lang`** (`EN` / `RU` / `KK`) | Updates `<html lang>` and all Dashboard UI labels + greeting; layout tolerates +30% text length. |
-| `item.submitStatus` in `js/app.js` | **`submitStatus`** (`todo` / `submitted`) | Clicking **Mark as submitted** updates in-memory state, moves the card to **Done**, and updates the `aria-live="polite"` counter. |
+| `item.submitStatus` in `js/app.js` | **`submitStatus`** (`todo` / `submitted`) | Submitting on the Assignment page saves to `localStorage`; the Dashboard reads it, moves the card to **Done** and updates the `aria-live="polite"` counter. |
 
 ---
 

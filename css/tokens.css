@@ -165,6 +165,8 @@
   --color-badge-overdue-text: #A12A1F;
   --color-badge-done-bg: #DDE6F7;
   --color-badge-done-text: #2C4680;
+  --color-badge-info-bg: #E4E4F4;   /* Figma color/badge-info-bg */
+  --color-badge-info-text: #3A3A78; /* Figma color/badge-info-text */
 
   /* Glassmorphism */
   --glass-bg: rgba(255, 255, 255, 0.62);
@@ -249,6 +251,8 @@
   --color-badge-overdue-text: #FCA5A5;
   --color-badge-done-bg: #26304A;
   --color-badge-done-text: #C4D3F3;
+  --color-badge-info-bg: #2C2C48;
+  --color-badge-info-text: #CACAF4;
 
   --glass-bg: rgba(33, 33, 42, 0.5);
   --glass-border: rgba(255, 255, 255, 0.14);

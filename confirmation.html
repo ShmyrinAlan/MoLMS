@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoLMS — Submitted</title>
+  <link rel="stylesheet" href="./css/tokens.css?v=4">
+  <link rel="stylesheet" href="./css/styles.css?v=4">
+  <link rel="stylesheet" href="./css/components.css?v=4">
+  <script src="./js/shared.js?v=4" defer></script>
+  <script src="./js/confirmation.js?v=4" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skipToContent">Skip to content</a>
+
+  <!-- Figma: "Confirmation" (12:319). No navigation on this screen, as in the design. -->
+  <main id="main-content" class="main-area screen success" tabindex="-1">
+    <span class="success-mark" id="success-mark"></span>
+    <h1 class="screen-title" data-i18n="submittedTitle">Submitted!</h1>
+    <p class="screen-subtitle" id="confirmation-text"></p>
+
+    <section class="panel" aria-label="Receipt">
+      <dl class="kv-list">
+        <div class="kv kv--strong"><dt data-i18n="fileLabel">File</dt><dd id="receipt-file"></dd></div>
+        <div class="kv kv--strong"><dt data-i18n="statusLabel">Status</dt><dd data-i18n="statusSubmitted">Submitted</dd></div>
+        <div class="kv kv--strong"><dt data-i18n="receivedLabel">Received</dt><dd id="receipt-time"></dd></div>
+      </dl>
+    </section>
+
+    <div class="auth-actions">
+      <a class="button button--primary button--block" href="./index.html" data-i18n="backToDashboard">Back to Dashboard</a>
+      <a class="button button--secondary button--block" id="view-submission" href="./assignment.html" data-i18n="viewSubmission">View submission</a>
+    </div>
+  </main>
+</body>
+</html>

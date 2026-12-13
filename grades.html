@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoLMS — Grades</title>
+  <link rel="stylesheet" href="./css/tokens.css?v=4">
+  <link rel="stylesheet" href="./css/styles.css?v=4">
+  <link rel="stylesheet" href="./css/components.css?v=4">
+  <script src="./js/shared.js?v=4" defer></script>
+  <script src="./js/grades.js?v=4" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skipToContent">Skip to content</a>
+
+  <!-- Figma: "Grades" (12:341, mobile cards) and "Grades · Desktop" (13:281, stats + table) -->
+  <div class="app-shell">
+    <nav data-nav="grades"></nav>
+
+    <main id="main-content" class="main-area screen" tabindex="-1">
+      <header class="screen-header">
+        <h1 class="screen-title" data-i18n="gradesTitle">Grades</h1>
+        <p class="screen-subtitle" data-i18n="gradesSub">Latest grade and feedback for each course</p>
+      </header>
+
+      <!-- Desktop only -->
+      <div class="stats" id="grade-stats"></div>
+      <section class="panel grades-table-wrap" aria-labelledby="grades-table-caption">
+        <table class="grades-table">
+          <caption class="sr-only" id="grades-table-caption" data-i18n="gradesSub">Latest grade and feedback for each course</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="col-course" data-i18n="colCourse">Course</th>
+              <th scope="col" class="col-assignment" data-i18n="colAssignment">Assignment</th>
+              <th scope="col" class="col-score" data-i18n="colScore">Score</th>
+              <th scope="col" data-i18n="colFeedback">Feedback</th>
+            </tr>
+          </thead>
+          <tbody id="grades-rows"></tbody>
+        </table>
+      </section>
+
+      <!-- Mobile / tablet -->
+      <ul class="stack grade-cards" id="grade-cards"></ul>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoLMS — Course</title>
+  <link rel="stylesheet" href="./css/tokens.css?v=4">
+  <link rel="stylesheet" href="./css/styles.css?v=4">
+  <link rel="stylesheet" href="./css/components.css?v=4">
+  <script src="./js/shared.js?v=4" defer></script>
+  <script src="./js/course.js?v=4" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skipToContent">Skip to content</a>
+
+  <!-- Figma: Screens · Mobile → "Course · Assignments" (10:244), Overview tab (10:315) -->
+  <div class="app-shell">
+    <nav data-nav="courses"></nav>
+
+    <main id="main-content" class="main-area screen" tabindex="-1">
+      <div class="top-bar">
+        <a class="back-link" href="./index.html" id="back-link"><span id="back-icon"></span><span data-i18n="navCourses">Courses</span></a>
+      </div>
+
+      <!-- Switch between the student's courses (segmented control, distinct from the tabs below) -->
+      <nav class="segmented course-switcher" data-i18n-aria="yourCourses" id="course-switcher"></nav>
+
+      <header class="screen-header">
+        <h1 class="screen-title" id="course-title"></h1>
+        <p class="muted text-small" id="course-instructor"></p>
+      </header>
+
+
+
+      <!-- Course tabs: the active tab mirrors the Figma variable `courseTab` -->
+      <div class="tabs" role="tablist" data-i18n-aria="courseTabsLabel" id="course-tabs">
+        <button type="button" class="tab" role="tab" id="tab-overview" aria-controls="panel-overview" data-tab="overview" data-i18n="tabOverview">Overview</button>
+        <button type="button" class="tab" role="tab" id="tab-content" aria-controls="panel-content" data-tab="content" data-i18n="tabContent">Content</button>
+        <button type="button" class="tab" role="tab" id="tab-assignments" aria-controls="panel-assignments" data-tab="assignments" data-i18n="tabAssignments">Assignments</button>
+        <button type="button" class="tab" role="tab" id="tab-grades" aria-controls="panel-grades" data-tab="grades" data-i18n="tabGrades">Grades</button>
+        <button type="button" class="tab" role="tab" id="tab-people" aria-controls="panel-people" data-tab="people" data-i18n="tabPeople">People</button>
+      </div>
+
+      <section class="tab-panel stack narrow" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0" hidden></section>
+      <section class="tab-panel" role="tabpanel" id="panel-content" aria-labelledby="tab-content" tabindex="0" hidden>
+        <ol class="stack stack--tight narrow" id="course-modules"></ol>
+      </section>
+      <section class="tab-panel" role="tabpanel" id="panel-assignments" aria-labelledby="tab-assignments" tabindex="0" hidden>
+        <ul class="stack course-list" id="course-assignments"></ul>
+      </section>
+      <section class="tab-panel" role="tabpanel" id="panel-grades" aria-labelledby="tab-grades" tabindex="0" hidden>
+        <ul class="stack course-list" id="course-grades"></ul>
+      </section>
+      <section class="tab-panel" role="tabpanel" id="panel-people" aria-labelledby="tab-people" tabindex="0" hidden>
+        <ul class="stack stack--tight course-list" id="course-people"></ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,6 +1,8 @@
 {
   "student": {
-    "name": "Aigerim Sarsenova"
+    "name": "Aiya Sarsenova",
+    "year": "Year 2",
+    "email": "a.s@narxoz.kz"
   },
   "assignments": [
     {
@@ -10,7 +12,11 @@
       "type": "Peer Review",
       "dueInDays": 0,
       "dueTime": "14:00",
-      "submitStatus": "todo"
+      "submitStatus": "todo",
+      "points": 10,
+      "format": "PDF · max 10 MB",
+      "instructions": "Review two classmates' wireframes. Leave at least three concrete suggestions for each, linked to a usability heuristic.",
+      "courseCode": "UX 204"
     },
     {
       "id": "asg-2",
@@ -19,7 +25,11 @@
       "type": "Lab",
       "dueInDays": 0,
       "dueTime": "18:00",
-      "submitStatus": "todo"
+      "submitStatus": "todo",
+      "points": 15,
+      "format": "ZIP or PDF · max 10 MB",
+      "instructions": "Implement BFS and DFS for the provided graph. Include the traversal order and a short note on time complexity.",
+      "courseCode": "CS 301"
     },
     {
       "id": "asg-3",
@@ -28,7 +38,11 @@
       "type": "Assignment",
       "dueInDays": 0,
       "dueTime": "23:59",
-      "submitStatus": "todo"
+      "submitStatus": "todo",
+      "points": 20,
+      "format": "PDF or DOCX · max 10 MB",
+      "instructions": "Write 8–10 user stories for sprint 2 with acceptance criteria. Link each story to a job story from your JTBD analysis.",
+      "courseCode": "SE 310"
     },
     {
       "id": "asg-4",
@@ -37,7 +51,11 @@
       "type": "Essay",
       "dueInDays": -1,
       "dueTime": "23:59",
-      "submitStatus": "todo"
+      "submitStatus": "todo",
+      "points": 10,
+      "format": "PDF or DOCX · max 10 MB",
+      "instructions": "Write a one-page reflection on the assigned primary source: who wrote it, for whom, and why it matters.",
+      "courseCode": "HIST 105"
     },
     {
       "id": "asg-5",
@@ -46,7 +64,11 @@
       "type": "Project",
       "dueInDays": 2,
       "dueTime": "17:00",
-      "submitStatus": "todo"
+      "submitStatus": "todo",
+      "points": 20,
+      "format": "PDF or Figma link",
+      "instructions": "Run a quick usability check of your mobile flow with two people. Note three problems and how you would fix them.",
+      "courseCode": "UX 204"
     },
     {
       "id": "asg-6",
@@ -55,7 +77,11 @@
       "type": "Quiz",
       "dueInDays": 4,
       "dueTime": "23:59",
-      "submitStatus": "todo"
+      "submitStatus": "todo",
+      "points": 10,
+      "format": "Online quiz",
+      "instructions": "Ten questions on Dijkstra and Bellman–Ford. You have one attempt.",
+      "courseCode": "CS 301"
     },
     {
       "id": "asg-7",
@@ -64,7 +90,11 @@
       "type": "Quiz",
       "dueInDays": -1,
       "dueTime": "12:00",
-      "submitStatus": "submitted"
+      "submitStatus": "submitted",
+      "points": 5,
+      "format": "Online quiz",
+      "instructions": "Short quiz on feature branches, pull requests and merge strategies.",
+      "courseCode": "SE 310"
     }
   ],
   "recentFeedback": [
@@ -87,5 +117,607 @@
     "course": "UX 204 · Interface Design",
     "module": "Module 5: Responsive Patterns & Tokens",
     "progressPercent": 68
-  }
+  },
+  "courses": [
+    {
+      "code": "UX 204",
+      "name": "UX 204 · Interface Design",
+      "instructor": "Dr. Bekova",
+      "cohort": "Spring cohort",
+      "about": "From research to an interactive product: JTBD, user flows, design systems, Figma Variables and design-to-code.",
+      "module": 5,
+      "modules": [
+        {
+          "title": "Module 1: UX research basics",
+          "items": 6,
+          "status": "done"
+        },
+        {
+          "title": "Module 2: Personas & JTBD",
+          "items": 5,
+          "status": "done"
+        },
+        {
+          "title": "Module 3: User flows",
+          "items": 4,
+          "status": "done"
+        },
+        {
+          "title": "Module 4: UI Kit & design systems",
+          "items": 7,
+          "status": "done"
+        },
+        {
+          "title": "Module 5: Responsive Patterns & Tokens",
+          "items": 6,
+          "status": "current"
+        },
+        {
+          "title": "Module 6: Figma Variables & prototyping",
+          "items": 5,
+          "status": "upcoming"
+        },
+        {
+          "title": "Module 7: Design-to-code",
+          "items": 6,
+          "status": "upcoming"
+        },
+        {
+          "title": "Module 8: Final project defense",
+          "items": 3,
+          "status": "upcoming"
+        }
+      ],
+      "progressPercent": 68,
+      "pastWork": [
+        {
+          "title": "Persona & JTBD draft",
+          "type": "Graded",
+          "score": "19 / 20"
+        },
+        {
+          "title": "Competitor review",
+          "type": "Graded",
+          "score": "18 / 20"
+        },
+        {
+          "title": "User interviews summary",
+          "type": "Graded",
+          "score": "10 / 10"
+        }
+      ],
+      "people": [
+        {
+          "name": "Dr. Bekova",
+          "role": "instructor"
+        },
+        {
+          "name": "Timur Akhmetov",
+          "role": "assistant"
+        },
+        {
+          "name": "Aiya Sarsenova",
+          "role": "you"
+        },
+        {
+          "name": "Alan Shmyrin",
+          "role": "student"
+        },
+        {
+          "name": "Dana Nurlanova",
+          "role": "student"
+        },
+        {
+          "name": "Erlan Kassymov",
+          "role": "student"
+        }
+      ]
+    },
+    {
+      "code": "CS 301",
+      "name": "CS 301 · Algorithms",
+      "instructor": "Prof. Omarov",
+      "cohort": "Spring cohort",
+      "about": "Graphs, shortest paths, dynamic programming and how to reason about complexity.",
+      "module": 4,
+      "modules": [
+        {
+          "title": "Module 1: Complexity & Big-O",
+          "items": 5,
+          "status": "done"
+        },
+        {
+          "title": "Module 2: Sorting",
+          "items": 6,
+          "status": "done"
+        },
+        {
+          "title": "Module 3: Hash tables",
+          "items": 4,
+          "status": "done"
+        },
+        {
+          "title": "Module 4: Graph traversal",
+          "items": 5,
+          "status": "current"
+        },
+        {
+          "title": "Module 5: Shortest paths",
+          "items": 5,
+          "status": "upcoming"
+        },
+        {
+          "title": "Module 6: Minimum spanning trees",
+          "items": 4,
+          "status": "upcoming"
+        },
+        {
+          "title": "Module 7: Dynamic programming",
+          "items": 7,
+          "status": "upcoming"
+        },
+        {
+          "title": "Module 8: Greedy algorithms",
+          "items": 4,
+          "status": "upcoming"
+        },
+        {
+          "title": "Module 9: NP-completeness",
+          "items": 3,
+          "status": "upcoming"
+        },
+        {
+          "title": "Module 10: Exam review",
+          "items": 2,
+          "status": "upcoming"
+        }
+      ],
+      "progressPercent": 40,
+      "pastWork": [
+        {
+          "title": "Lab 3: Hash tables",
+          "type": "Graded",
+          "score": "95%"
+        },
+        {
+          "title": "Quiz 2: Sorting",
+          "type": "Graded",
+          "score": "8 / 10"
+        },
+        {
+          "title": "Lab 2: Merge sort",
+          "type": "Graded",
+          "score": "88%"
+        }
+      ],
+      "people": [
+        {
+          "name": "Prof. Omarov",
+          "role": "instructor"
+        },
+        {
+          "name": "Madina Ospanova",
+          "role": "assistant"
+        },
+        {
+          "name": "Aiya Sarsenova",
+          "role": "you"
+        },
+        {
+          "name": "Arman Zhaksylykov",
+          "role": "student"
+        },
+        {
+          "name": "Saule Beisenova",
+          "role": "student"
+        }
+      ]
+    },
+    {
+      "code": "SE 310",
+      "name": "SE 310 · Software Engineering",
+      "instructor": "Dr. Ivanova",
+      "cohort": "Spring cohort",
+      "about": "Agile delivery in small teams: user stories, Git workflows, code review and testing.",
+      "module": 3,
+      "modules": [
+        {
+          "title": "Module 1: Agile & Scrum",
+          "items": 4,
+          "status": "done"
+        },
+        {
+          "title": "Module 2: Git workflows",
+          "items": 5,
+          "status": "done"
+        },
+        {
+          "title": "Module 3: User stories & backlog",
+          "items": 5,
+          "status": "current"
+        },
+        {
+          "title": "Module 4: Code review",
+          "items": 4,
+          "status": "upcoming"
+        },
+        {
+          "title": "Module 5: Testing basics",
+          "items": 6,
+          "status": "upcoming"
+        },
+        {
+          "title": "Module 6: CI/CD",
+          "items": 4,
+          "status": "upcoming"
+        },
+        {
+          "title": "Module 7: Refactoring",
+          "items": 3,
+          "status": "upcoming"
+        },
+        {
+          "title": "Module 8: Release & retrospective",
+          "items": 3,
+          "status": "upcoming"
+        }
+      ],
+      "progressPercent": 35,
+      "pastWork": [
+        {
+          "title": "Sprint 1 user stories",
+          "type": "Graded",
+          "score": "17 / 20"
+        },
+        {
+          "title": "Scrum roles quiz",
+          "type": "Graded",
+          "score": "9 / 10"
+        }
+      ],
+      "people": [
+        {
+          "name": "Dr. Ivanova",
+          "role": "instructor"
+        },
+        {
+          "name": "Aiya Sarsenova",
+          "role": "you"
+        },
+        {
+          "name": "Alan Shmyrin",
+          "role": "student"
+        },
+        {
+          "name": "Nursultan Abenov",
+          "role": "student"
+        },
+        {
+          "name": "Kamila Tulegenova",
+          "role": "student"
+        }
+      ]
+    },
+    {
+      "code": "HIST 105",
+      "name": "HIST 105 · Modern History",
+      "instructor": "Dr. Seitkali",
+      "cohort": "Spring cohort",
+      "about": "Key events of the 19th and 20th centuries through primary sources.",
+      "module": 6,
+      "modules": [
+        {
+          "title": "Module 1: Industrial Revolution",
+          "items": 4,
+          "status": "done"
+        },
+        {
+          "title": "Module 2: Nation states",
+          "items": 4,
+          "status": "done"
+        },
+        {
+          "title": "Module 3: Imperialism",
+          "items": 5,
+          "status": "done"
+        },
+        {
+          "title": "Module 4: World War I",
+          "items": 5,
+          "status": "done"
+        },
+        {
+          "title": "Module 5: Interwar period",
+          "items": 4,
+          "status": "done"
+        },
+        {
+          "title": "Module 6: World War II",
+          "items": 6,
+          "status": "current"
+        },
+        {
+          "title": "Module 7: Cold War",
+          "items": 5,
+          "status": "upcoming"
+        },
+        {
+          "title": "Module 8: Decolonization",
+          "items": 4,
+          "status": "upcoming"
+        },
+        {
+          "title": "Module 9: Central Asia in the 20th century",
+          "items": 5,
+          "status": "upcoming"
+        },
+        {
+          "title": "Module 10: Globalization",
+          "items": 3,
+          "status": "upcoming"
+        },
+        {
+          "title": "Module 11: Working with sources",
+          "items": 3,
+          "status": "upcoming"
+        },
+        {
+          "title": "Module 12: Final essay",
+          "items": 2,
+          "status": "upcoming"
+        }
+      ],
+      "progressPercent": 50,
+      "pastWork": [
+        {
+          "title": "Essay 1: Industrial Revolution",
+          "type": "Graded",
+          "score": "B+"
+        },
+        {
+          "title": "Source analysis: 1905 newspapers",
+          "type": "Graded",
+          "score": "A-"
+        }
+      ],
+      "people": [
+        {
+          "name": "Dr. Seitkali",
+          "role": "instructor"
+        },
+        {
+          "name": "Aiya Sarsenova",
+          "role": "you"
+        },
+        {
+          "name": "Aruzhan Myrzabekova",
+          "role": "student"
+        },
+        {
+          "name": "Daniyar Sadykov",
+          "role": "student"
+        }
+      ]
+    }
+  ],
+  "grades": [
+    {
+      "id": "gr-1",
+      "course": "UX 204 · Interface Design",
+      "title": "Persona & JTBD draft",
+      "status": "graded",
+      "score": "19 / 20",
+      "feedback": "Clear job stories. Add one mobile edge case before final review."
+    },
+    {
+      "id": "gr-2",
+      "course": "CS 301 · Algorithms",
+      "title": "Lab 3: Hash tables",
+      "status": "graded",
+      "score": "95%",
+      "feedback": "Good collision handling and clean complexity notes."
+    },
+    {
+      "id": "gr-3",
+      "assignmentId": "asg-7",
+      "course": "SE 310 · Software Engineering",
+      "title": "Git branching workflow quiz",
+      "status": "submitted",
+      "submittedAt": "Tue 12:00"
+    },
+    {
+      "id": "gr-4",
+      "assignmentId": "asg-4",
+      "course": "HIST 105 · Modern History",
+      "title": "Primary source reflection",
+      "status": "overdue"
+    },
+    {
+      "id": "gr-5",
+      "course": "UX 204 · Interface Design",
+      "title": "Competitor review",
+      "status": "graded",
+      "score": "18 / 20",
+      "feedback": "Strong comparison table. Explain why you picked these three competitors."
+    },
+    {
+      "id": "gr-6",
+      "course": "CS 301 · Algorithms",
+      "title": "Quiz 2: Sorting",
+      "status": "graded",
+      "score": "8 / 10",
+      "feedback": "Review the stability of quicksort vs. merge sort."
+    },
+    {
+      "id": "gr-7",
+      "course": "SE 310 · Software Engineering",
+      "title": "Sprint 1 user stories",
+      "status": "graded",
+      "score": "17 / 20",
+      "feedback": "Good format. Two stories are missing acceptance criteria."
+    },
+    {
+      "id": "gr-8",
+      "course": "HIST 105 · Modern History",
+      "title": "Essay 1: Industrial Revolution",
+      "status": "graded",
+      "score": "B+",
+      "feedback": "Clear argument. Use more primary sources in the next essay."
+    },
+    {
+      "id": "gr-9",
+      "course": "UX 204 · Interface Design",
+      "title": "User interviews summary",
+      "status": "graded",
+      "score": "10 / 10",
+      "feedback": "Excellent synthesis of the interview notes."
+    },
+    {
+      "id": "gr-10",
+      "course": "CS 301 · Algorithms",
+      "title": "Lab 2: Merge sort",
+      "status": "graded",
+      "score": "88%",
+      "feedback": "Correct solution. Add tests for empty and one-element arrays."
+    },
+    {
+      "id": "gr-11",
+      "course": "SE 310 · Software Engineering",
+      "title": "Scrum roles quiz",
+      "status": "graded",
+      "score": "9 / 10",
+      "feedback": "Good."
+    },
+    {
+      "id": "gr-12",
+      "course": "HIST 105 · Modern History",
+      "title": "Source analysis: 1905 newspapers",
+      "status": "graded",
+      "score": "A-",
+      "feedback": "Careful reading of the sources and good context."
+    }
+  ],
+  "notifications": [
+    {
+      "id": "nt-1",
+      "group": "today",
+      "kind": "deadline",
+      "filter": "deadlines",
+      "title": "Lab 4 is due in 1 hour",
+      "meta": "CS 301 · Algorithms · 18:00",
+      "time": "17:00",
+      "unread": true,
+      "href": "./assignment.html?id=asg-2"
+    },
+    {
+      "id": "nt-2",
+      "group": "today",
+      "kind": "grade",
+      "filter": "grades",
+      "title": "New grade: Persona & JTBD draft",
+      "meta": "19 / 20 · UX 204 · Interface Design",
+      "time": "12:30",
+      "unread": true,
+      "href": "./grades.html"
+    },
+    {
+      "id": "nt-3",
+      "group": "today",
+      "kind": "news",
+      "filter": "news",
+      "title": "Announcement: studio moved",
+      "meta": "UX 204 · Room change posted by your instructor",
+      "time": "09:10",
+      "unread": false,
+      "href": "./course.html?code=UX%20204"
+    },
+    {
+      "id": "nt-6",
+      "group": "today",
+      "kind": "deadline",
+      "filter": "deadlines",
+      "title": "Wireframe critique notes due at 14:00",
+      "meta": "UX 204 · Interface Design · Peer review",
+      "time": "08:00",
+      "unread": true,
+      "href": "./assignment.html?id=asg-1"
+    },
+    {
+      "id": "nt-7",
+      "group": "today",
+      "kind": "news",
+      "filter": "news",
+      "title": "Lab 4 office hours moved to 15:00",
+      "meta": "CS 301 · Posted by Madina Ospanova",
+      "time": "08:45",
+      "unread": false,
+      "href": "./course.html?code=CS%20301"
+    },
+    {
+      "id": "nt-4",
+      "group": "earlier",
+      "kind": "overdue",
+      "filter": "deadlines",
+      "title": "Primary source reflection is overdue",
+      "meta": "HIST 105 · Modern History · Yesterday",
+      "time": "Yesterday",
+      "unread": false,
+      "href": "./assignment.html?id=asg-4"
+    },
+    {
+      "id": "nt-5",
+      "group": "earlier",
+      "kind": "submitted",
+      "filter": "grades",
+      "title": "Git branching quiz submitted",
+      "meta": "SE 310 · Software Engineering",
+      "time": "Tue",
+      "unread": false,
+      "href": "./grades.html"
+    },
+    {
+      "id": "nt-8",
+      "group": "earlier",
+      "kind": "grade",
+      "filter": "grades",
+      "title": "New grade: Quiz 2: Sorting",
+      "meta": "8 / 10 · CS 301 · Algorithms",
+      "time": "Mon",
+      "unread": false,
+      "href": "./grades.html"
+    },
+    {
+      "id": "nt-9",
+      "group": "earlier",
+      "kind": "grade",
+      "filter": "grades",
+      "title": "New grade: Sprint 1 user stories",
+      "meta": "17 / 20 · SE 310 · Software Engineering",
+      "time": "Mon",
+      "unread": false,
+      "href": "./grades.html"
+    },
+    {
+      "id": "nt-10",
+      "group": "earlier",
+      "kind": "news",
+      "filter": "news",
+      "title": "Midterm schedule is published",
+      "meta": "HIST 105 · Modern History",
+      "time": "Sun",
+      "unread": false,
+      "href": "./course.html?code=HIST%20105"
+    },
+    {
+      "id": "nt-11",
+      "group": "earlier",
+      "kind": "deadline",
+      "filter": "deadlines",
+      "title": "Quiz 3 opens on Friday",
+      "meta": "CS 301 · Algorithms · One attempt",
+      "time": "Sat",
+      "unread": false,
+      "href": "./assignment.html?id=asg-6"
+    }
+  ]
 }

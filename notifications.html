@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoLMS — Alerts</title>
+  <link rel="stylesheet" href="./css/tokens.css?v=4">
+  <link rel="stylesheet" href="./css/styles.css?v=4">
+  <link rel="stylesheet" href="./css/components.css?v=4">
+  <script src="./js/shared.js?v=4" defer></script>
+  <script src="./js/notifications.js?v=4" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skipToContent">Skip to content</a>
+
+  <!-- Figma: "Notifications" (12:426) -->
+  <div class="app-shell">
+    <nav data-nav="alerts"></nav>
+
+    <main id="main-content" class="main-area screen narrow" tabindex="-1">
+      <header class="screen-header">
+        <h1 class="screen-title" data-i18n="alertsTitle">Alerts</h1>
+        <p class="screen-subtitle" data-i18n="alertsSub">Deadlines, grades and announcements in one place</p>
+      </header>
+
+      <!-- Filter chips mirror the Figma variable `alertFilter` -->
+      <div class="chips" role="group" data-i18n-aria="filterLabel" id="alert-filters">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true" data-i18n="filterAll">All</button>
+        <button type="button" class="chip" data-filter="deadlines" aria-pressed="false" data-i18n="filterDeadlines">Deadlines</button>
+        <button type="button" class="chip" data-filter="grades" aria-pressed="false" data-i18n="filterGrades">Grades</button>
+        <button type="button" class="chip" data-filter="news" aria-pressed="false" data-i18n="filterNews">News</button>
+      </div>
+
+      <div id="alert-groups" aria-live="polite" class="screen"></div>
+    </main>
+  </div>
+</body>
+</html>

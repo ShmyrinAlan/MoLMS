@@ -7,6 +7,7 @@
  */
 
 const THEME_STORAGE_KEY = "molms_theme";
+const LANG_STORAGE_KEY = "molms_lang";
 
 // Small dictionary for Dashboard UI labels only (EN / RU / KK).
 // Kept in a single object so students can map it directly to Figma String Variables.
@@ -19,6 +20,13 @@ const I18N = {
     navDashboard: "Dashboard",
     navCourses: "Courses",
     navGrades: "Grades",
+    navAlerts: "Alerts",
+    navSettings: "Settings",
+    navDashboardShort: "Dashboard",
+    navCoursesShort: "Courses",
+    navGradesShort: "Grades",
+    navAlertsShort: "Alerts",
+    navSettingsShort: "Settings",
     navWeek: "This week",
     dashboardTitle: "Dashboard",
     greetingPrefix: "Welcome back,",
@@ -53,6 +61,13 @@ const I18N = {
     navDashboard: "Главная",
     navCourses: "Курсы",
     navGrades: "Оценки",
+    navAlerts: "Уведомления",
+    navSettings: "Настройки",
+    navDashboardShort: "Главная",
+    navCoursesShort: "Курсы",
+    navGradesShort: "Оценки",
+    navAlertsShort: "Уведомл.",
+    navSettingsShort: "Настр.",
     navWeek: "Эта неделя",
     dashboardTitle: "Главная",
     greetingPrefix: "С возвращением,",
@@ -87,6 +102,13 @@ const I18N = {
     navDashboard: "Басты бет",
     navCourses: "Курстар",
     navGrades: "Бағалар",
+    navAlerts: "Хабарламалар",
+    navSettings: "Баптаулар",
+    navDashboardShort: "Басты",
+    navCoursesShort: "Курстар",
+    navGradesShort: "Бағалар",
+    navAlertsShort: "Хабарлар",
+    navSettingsShort: "Баптау",
     navWeek: "Осы апта",
     dashboardTitle: "Басты бет",
     greetingPrefix: "Қош келдіңіз,",
@@ -151,6 +173,10 @@ function applyTheme(theme) {
     const isDark = theme === "dark";
     toggleBtn.setAttribute("aria-pressed", String(isDark));
     labelEl.textContent = isDark ? dict.themeLight : dict.themeDark;
+    const iconEl = document.getElementById("theme-toggle-icon");
+    if (iconEl && window.MoLMS) {
+      iconEl.innerHTML = window.MoLMS.icon(isDark ? "sun" : "moon", 18);
+    }
   }
 }
 
@@ -163,6 +189,12 @@ function applyLanguage(lang) {
   }
   state.lang = lang;
   const dict = I18N[lang];
+  // Persist so every MoLMS page (Settings, Grades, ...) opens in the same language
+  try {
+    localStorage.setItem(LANG_STORAGE_KEY, lang);
+  } catch (err) {
+    /* storage unavailable: keep in memory */
+  }
 
   // Update <html lang="..."> for screen readers and browser hyphenation/fonts
   document.documentElement.lang = dict.htmlLang;
@@ -297,71 +329,49 @@ function createAssignmentCard(item) {
   const dict = I18N[state.lang];
   const status = getAssignmentStatus(item);
 
-  const card = document.createElement("article");
-  card.className = "card";
-
-  const top = document.createElement("div");
-  top.className = "card-top";
+  // Figma "Card": the whole card opens Assignment · Submit (prototype ON_CLICK)
+  const card = document.createElement("a");
+  card.className = "asg-card";
+  card.href = `./assignment.html?id=${encodeURIComponent(item.id)}`;
 
   const course = document.createElement("p");
-  course.className = "course-name";
+  course.className = "asg-card__course";
   course.textContent = item.course;
 
-  top.appendChild(course);
-  top.appendChild(createStatusBadge(status));
-
   const title = document.createElement("h3");
-  title.className = "card-title";
+  title.className = "asg-card__title";
   title.textContent = item.title;
 
-  const meta = document.createElement("p");
-  meta.className = "card-meta";
+  const meta = document.createElement("div");
+  meta.className = "asg-card__meta";
 
-  const typeSpan = document.createElement("span");
-  typeSpan.className = "meta-item";
-  typeSpan.textContent = item.type;
+  const metaText = document.createElement("span");
+  metaText.textContent = `${item.type} · ${formatCardDue(item.dueInDays, item.dueTime)}`;
 
-  const dueSpan = document.createElement("span");
-  dueSpan.className = "meta-item";
-  dueSpan.textContent = formatDueDate(item.dueInDays, item.dueTime);
+  meta.appendChild(metaText);
+  meta.appendChild(createStatusBadge(status));
 
-  meta.appendChild(typeSpan);
-  meta.appendChild(dueSpan);
-
-  card.appendChild(top);
+  card.appendChild(course);
   card.appendChild(title);
   card.appendChild(meta);
-
-  // Only active (todo) assignments show the "Mark as submitted" action
-  if (status !== "done") {
-    const actions = document.createElement("div");
-    actions.className = "card-actions";
-
-    const submitBtn = document.createElement("button");
-    submitBtn.type = "button";
-    submitBtn.className = "btn btn-primary";
-    submitBtn.textContent = dict.markSubmitted;
-    submitBtn.addEventListener("click", () => markAsSubmitted(item.id));
-
-    actions.appendChild(submitBtn);
-    card.appendChild(actions);
-  }
-
   return card;
 }
 
 /**
- * Update assignment submitStatus in memory and re-render sections.
+ * Card meta date as in Figma: "14:00" (today), "Yesterday 23:59", "Sun 23:59".
  */
-function markAsSubmitted(assignmentId) {
-  if (!state.data) {
-    return;
+function formatCardDue(dueInDays, dueTime) {
+  const dict = I18N[state.lang];
+  if (dueInDays === 0) {
+    return dueTime;
   }
-  const target = state.data.assignments.find((item) => item.id === assignmentId);
-  if (target) {
-    target.submitStatus = "submitted";
-    renderDashboard();
+  if (dueInDays === -1) {
+    return `${dict.yesterdayLabel} ${dueTime}`;
   }
+  const target = new Date();
+  target.setDate(target.getDate() + dueInDays);
+  const day = new Intl.DateTimeFormat(dict.locale, { weekday: "short" }).format(target);
+  return `${day} ${dueTime}`;
 }
 
 /**
@@ -459,15 +469,15 @@ function renderContinueCourse() {
   actions.className = "card-actions";
 
   const btn = document.createElement("a");
-  btn.className = "btn btn-dark";
-  btn.href = "#continue-section";
+  btn.className = "button button--block btn-dark";
+  btn.href = "./course.html?code=UX%20204&tab=overview";
   btn.textContent = dict.continueBtn;
   actions.appendChild(btn);
 
   card.appendChild(courseName);
   card.appendChild(title);
-  card.appendChild(progressText);
   card.appendChild(track);
+  card.appendChild(progressText);
   card.appendChild(actions);
 
   container.appendChild(card);
@@ -481,33 +491,39 @@ function renderFeedback() {
   container.innerHTML = "";
 
   state.data.recentFeedback.forEach((fb) => {
+    // Figma "Feedback card": titles on the left, score pill on the right, comment below
     const card = document.createElement("article");
-    card.className = "card";
+    card.className = "panel feedback-card";
 
     const top = document.createElement("div");
-    top.className = "card-top";
+    top.className = "grade-card__top";
+
+    const titles = document.createElement("div");
+    titles.className = "grade-card__titles";
 
     const course = document.createElement("p");
-    course.className = "course-name";
+    course.className = "asg-card__course";
     course.textContent = fb.course;
 
-    const score = document.createElement("span");
-    score.className = "feedback-score";
-    score.textContent = fb.score;
-
-    top.appendChild(course);
-    top.appendChild(score);
-
     const title = document.createElement("h3");
-    title.className = "card-title";
+    title.className = "asg-card__title";
     title.textContent = fb.title;
 
+    titles.appendChild(course);
+    titles.appendChild(title);
+
+    const score = document.createElement("span");
+    score.className = "score-pill score-pill--done";
+    score.textContent = fb.score;
+
+    top.appendChild(titles);
+    top.appendChild(score);
+
     const comment = document.createElement("p");
-    comment.className = "feedback-comment";
+    comment.className = "muted text-small";
     comment.textContent = fb.comment;
 
     card.appendChild(top);
-    card.appendChild(title);
     card.appendChild(comment);
     container.appendChild(card);
   });
@@ -564,14 +580,29 @@ function bindControls() {
 async function initDashboard() {
   applyTheme(getInitialTheme());
   bindControls();
-  applyLanguage("EN");
+  let savedLang = "EN";
+  try {
+    savedLang = localStorage.getItem(LANG_STORAGE_KEY) || "EN";
+  } catch (err) {
+    /* storage unavailable */
+  }
+  applyLanguage(I18N[savedLang] ? savedLang : "EN");
 
   try {
-    const response = await fetch("./data/mock.json");
+    const response = await fetch("./data/mock.json", { cache: "no-cache" });
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
     }
     state.data = await response.json();
+    // Apply submissions made on the Assignment page (stored by js/shared.js)
+    if (window.MoLMS) {
+      const submissions = window.MoLMS.getSubmissions();
+      state.data.assignments.forEach((item) => {
+        if (submissions[item.id]) {
+          item.submitStatus = "submitted";
+        }
+      });
+    }
     renderDashboard();
   } catch (err) {
     showFetchError();
